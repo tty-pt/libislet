@@ -4,7 +4,7 @@
 
 # libislet
 
-[![npm](https://img.shields.io/badge/npm-@ttypt/islet-CB3837?logo=npm)](npm/README.md)
+[![npm](https://img.shields.io/badge/npm-@tty--pt/islet-CB3837?logo=npm)](npm/README.md)
 [![C99](https://img.shields.io/badge/C-C99-555?logo=c)](#)
 [![BSD-2-Clause](https://img.shields.io/badge/License-BSD--2--Clause-blue)](#)
 [![Spatial (Morton)](https://img.shields.io/badge/spatial-Morton-16A34A)](#)
@@ -67,6 +67,8 @@ The recommended API surface uses configuration descriptors (`Point<D>_<B>`, e.g.
 | `Point3_2.fill_bbox`| `Point3_2.fill_bbox(db, min, len, set)` | Stream all 3D box refs directly into a sealed recall candidate set |
 | `Point4_2.put` | `Point4_2.put(db, pos[4], ref)` | Store a 32-bit reference at 4D coordinates (space + scale/time) |
 | `Point4_2.fill_bbox`| `Point4_2.fill_bbox(db, min, len, set)` | Stream all 4D hypercube refs into a sealed recall set |
+| `islet_box_is_empty` | `int islet_box_is_empty(db, dim, min, len)` | Fast O(log N) Morton Z-interval emptiness check without full box scan |
+| `morton_quad_*` / `islet_quad_map_*` | `<ttypt/islet_quad.h>` | 2D hierarchical quadtree Morton keys (`[0..16]` levels) and open-addressed spatial hash map with tombstone-free backward-shift deletion (`islet_quad_map_del`), probed lookups (`islet_quad_map_get_probed`), and cluster stats (`islet_quad_map_inspect`) |
 
 👉 *For AVX2 SIMD Morton codecs, multi-value cells, and benchmarks, see [docs/PERF.md](docs/PERF.md).*
 
@@ -114,9 +116,10 @@ corm -X "islet" --islet="bbox:100,20,-320,50,50,50" world.db@islet:a:s
 ## 5. Installation & Build
 
 ### Prebuilt Packages
-Prebuilt packages are distributed from tty.pt for Linux (APT / Alpine / Arch / Fedora-RHEL), macOS (Homebrew), Windows (winget / MSYS2), and OpenBSD. Follow the [installation instructions](https://github.com/tty-pt/ci/blob/main/docs/install.md) and use **libislet** as the package name.
+Prebuilt packages are distributed from tty.pt for Linux (APT / Alpine / Arch / Fedora-RHEL), macOS (Homebrew), Windows (winget / MSYS2), and OpenBSD, and mobile static sysroots for Android (`https://tty.pt/android/` — `arm64-v8a`, `armeabi-v7a`, `x86_64`) and iOS (`https://tty.pt/ios/` — `libislet.xcframework`). Follow the [installation instructions](https://github.com/tty-pt/ci/blob/main/docs/install.md) and use **libislet** as the package name.
 
 ### Build from Source
+Builds use shared `libstele` rules (`include ttypt/include.mk`):
 ```sh
 make                  # builds lib/libislet.so
 make test             # run unit, integration, and stress tests
@@ -125,12 +128,12 @@ sudo make install     # install headers and library to system
 
 ---
 
-## 6. JavaScript & WebAssembly Bindings (@ttypt/islet)
+## 6. JavaScript & WebAssembly Bindings (@tty-pt/islet)
 
 Official Node.js and Browser WebAssembly bindings are colocated in [`npm/`](npm/README.md):
 - **Universal Engine**: Native Node-API (`.node`) and pre-compiled WebAssembly (`dist/islet.wasm`) for 2D/3D Morton code encoding and bounding-box queries.
 - **Spatial Use Cases**: Coworking floorplans, seat map selection, canvas viewport entity culling at 120 FPS.
-- **C Development Headers**: Install via `npm install @ttypt/islet` and consume headers from `node_modules/@ttypt/islet/include`.
+- **C Development Headers**: Install via `npm install @tty-pt/islet` (from npm or `https://tty.pt/npm/`) and consume headers from `node_modules/@tty-pt/islet/include`.
 
 👉 *For complete TypeScript usage, spatial indexing guides, and API reference, see [npm/README.md](npm/README.md).*
 

@@ -1,1 +1,1 @@
-CFLAGS-libislet-o := -fPIC
+CFLAGS-libislet-o += ${CFLAGS-LIB}
